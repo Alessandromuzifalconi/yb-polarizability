@@ -34,7 +34,7 @@ def test_fit_gives_the_lifetimes_of_the_paper(results, state):
 
 @pytest.mark.parametrize("state", ["3P1", "1P1"])
 def test_saved_fit_is_the_result_of_the_fit(results, state, root):
-    saved = fitting.load_fit(root / "data" / "fits" / f"fit_{state}.npz")
+    saved = fitting.load_fit(root / "paper" / "data" / "fits" / f"fit_{state}.npz")
     result = results[state]
     assert saved["tuned_names"] == TUNED[state]
     assert saved["lifetimes_fin"] == pytest.approx(result["fit"], rel = 1e-5)
@@ -70,7 +70,7 @@ def test_triplets_from_pairs():
 
 
 def test_sampling_of_the_lifetimes(root):
-    fit = fitting.load_fit(root / "data" / "fits" / "fit_3P1.npz")
+    fit = fitting.load_fit(root / "paper" / "data" / "fits" / "fit_3P1.npz")
     covariance = sampling.full_covariance(fit)
     sigma = np.sqrt(np.diag(covariance))
     assert sigma[[2, 8, 10]] == pytest.approx(fit["std"])                  # tuned lifetimes: from the fit

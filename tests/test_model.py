@@ -84,6 +84,22 @@ def test_stretched_states_are_isotope_independent():
         assert yb171 == pytest.approx(yb174, rel = 1e-10)
 
 
+def test_vector_term_of_a_single_line_with_circular_light(transitions_174):
+    """
+    One line J = 1 -> J' = 0 and circular light along the quantization axis: one of m = +-1 couples to the upper state
+    through the resonant term only, 1/(w0 - w), the other through the counter-rotating one only, 1/(w0 + w), and m = 0
+    does not couple. With the scalar polarizability alpha_s of the line: 3/2 alpha_s (1 +- w/w0) and 0.
+    """
+    line = next(t for t in transitions_174["3P1"] if t.ES.Name == "6p2 3P0")
+    components = np.array(pollib.polarizability_components_transition(line, WAVELENGTHS, 1))
+    circular = dict(chi = np.pi/4, theta_k = 0, theta = 90)
+    plus, zero, minus = (pollib.total_polarizability(components, 1, m, **circular) for m in (1, 0, -1))
+    ratio = line.Lambda / WAVELENGTHS     # w/w0
+    assert zero == pytest.approx(0*components[0], abs = 1e-9*np.abs(components[0]).max())
+    assert np.maximum(plus, minus) == pytest.approx(1.5*components[0]*(1 + ratio), rel = 1e-9)
+    assert np.minimum(plus, minus) == pytest.approx(1.5*components[0]*(1 - ratio), rel = 1e-9)
+
+
 def test_hard_coded_branching_ratios(transitions_174):
     """The branching ratios written in states.py are the ones compute_beta gives (5 digits)."""
     for name in ("3P1", "3P0"):

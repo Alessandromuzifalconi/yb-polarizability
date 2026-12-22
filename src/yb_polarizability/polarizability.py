@@ -170,7 +170,7 @@ def total_polarizability(a_components,F, m_F, chi = 0, theta_k = 90, theta = 0):
         raise ValueError("Input a_components should have shape (3, ...). You have to swap axes in the input to correct it.")
     scalar = a_components[0]
     if F!=0 :
-        vector = a_components[1]*m_F/(2*F)*np.sin(2*chi)*np.cos(np.deg2rad(theta_k))
+        vector = a_components[1]*m_F/F*np.sin(2*chi)*np.cos(np.deg2rad(theta_k))   # Eq. (2) of the paper
         if F != 1/2:
             tensor = a_components[2]*(3*np.cos(np.deg2rad(theta))**2-1)/2 * (3*m_F**2 - F*(F+1))/(F*(2*F-1)) 
         else: tensor = 0
