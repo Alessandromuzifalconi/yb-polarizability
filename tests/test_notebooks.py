@@ -30,13 +30,29 @@ def test_notebooks_are_saved_without_outputs_and_absolute_paths(root):
                 assert "C:/" not in cell.source and "C:\\" not in cell.source, f"{name}: absolute path"
 
 
+EXAMPLES = ["01_polarizability_curves.ipynb", "02_angle_tuning.ipynb", "03_lifetime_tuning_3P1.ipynb", "04_lifetime_tuning_1P1.ipynb"]
+
+
+def test_examples_are_saved_with_outputs_and_without_local_paths(root):
+    """The examples are saved with their outputs, to be read on GitHub: no warning and no path of the computer they ran on."""
+    nbformat = pytest.importorskip("nbformat")
+    assert sorted(path.name for path in (root / "examples").glob("*.ipynb")) == EXAMPLES
+    for name in EXAMPLES:
+        text = (root / "examples" / name).read_text(encoding = "utf-8")
+        assert "Users" not in text and "site-packages" not in text, f"{name}: local path in a saved output"
+        notebook = nbformat.read(root / "examples" / name, as_version = 4)
+        outputs = [output for cell in notebook.cells if cell.cell_type == "code" for output in cell.outputs]
+        assert outputs, f"{name}: saved without outputs"
+        assert not any(output.output_type == "error" or output.get("name") == "stderr" for output in outputs), name
+
+
 @pytest.mark.notebooks
-def test_example_notebook_runs(root):
-    """The introductory notebook is saved with its outputs, so that it can be read on GitHub: here it is only executed."""
+@pytest.mark.parametrize("name", EXAMPLES)
+def test_example_runs(name, root):
     nbformat = pytest.importorskip("nbformat")
     nbclient = pytest.importorskip("nbclient")
-    notebook = nbformat.read(root / "examples" / "getting_started.ipynb", as_version = 4)
-    nbclient.NotebookClient(notebook, timeout = 600, kernel_name = "python3",
+    notebook = nbformat.read(root / "examples" / name, as_version = 4)
+    nbclient.NotebookClient(notebook, timeout = 1200, kernel_name = "python3",
                             resources = {"metadata": {"path": str(root / "examples")}}).execute()
 
 

@@ -86,6 +86,43 @@ def test_uncertainties_are_reproducible_and_bracket_the_tuned_model():
     assert median - 2*minus < yb.magic_wavelengths("1P1", (760, 790), m_F = 0)[0] < median + 2*plus
 
 
+def test_angles_can_be_an_array_at_a_single_wavelength():
+    angles = np.array([0.0, 38.5, 90.0])
+    values = yb.delta_alpha("3P1", 759.3, m_F = 0, theta = angles)
+    assert values.shape == (3,)
+    assert values == pytest.approx([yb.delta_alpha("3P1", 759.3, m_F = 0, theta = angle) for angle in angles], rel = 1e-12)
+
+
+def test_magic_wavelength_against_the_angle():
+    """Same result as magic_wavelengths_with_uncertainty at each angle; all the sublevels meet where the tensor shift vanishes."""
+    sublevel = dict(isotope = 171, F = 3/2, m_F = 1/2)
+    median, minus, plus = yb.magic_wavelengths_vs_angle("3P1", [0, 30], (700, 900), n_samples = 40, seed = 5, step_nm = 0.05, **sublevel)
+    for k, theta in enumerate((0, 30)):
+        (expected,) = yb.magic_wavelengths_with_uncertainty("3P1", (700, 900), theta = theta, n_samples = 40, seed = 5, **sublevel)
+        assert (median[k], minus[k], plus[k]) == pytest.approx(expected, abs = 0.02)
+    tensor_free = np.rad2deg(np.arccos(1/np.sqrt(3)))
+    low = yb.magic_wavelengths_vs_angle("3P1", [tensor_free], (700, 900), isotope = 171, F = 3/2, m_F = 1/2, n_samples = 20, seed = 0)
+    high = yb.magic_wavelengths_vs_angle("3P1", [tensor_free], (700, 900), isotope = 171, F = 3/2, m_F = 3/2, n_samples = 20, seed = 0)
+    assert low[0][0] == pytest.approx(high[0][0], abs = 0.01)
+    assert np.isnan(yb.magic_wavelengths_vs_angle("3P1", [0], (700, 900), m_F = 0, n_samples = 5, seed = 0)[0][0])   # no magic wavelength there
+
+
+def test_a_saved_fit_can_replace_the_tuned_lifetimes(tmp_path):
+    result = fitting.fit_lifetimes(["6s7s 3S1"], state = "3P1")
+    fitting.save_fit(tmp_path / "one_lifetime.npz", result, state = "3P1")
+    paper = yb.magic_angle("3P1", 759.3, m_F = 0)
+    try:
+        yb.use_fit("3P1", tmp_path / "one_lifetime.npz")
+        assert yb.transitions("3P1")[3]["lifetime_ns"] == pytest.approx(result["fit"][0])
+        assert yb.magic_angle("3P1", 759.3, m_F = 0) != pytest.approx(paper, abs = 1e-3)
+        with pytest.raises(ValueError, match = "not a fit of the lifetimes"):
+            yb.use_fit("1P1", tmp_path / "one_lifetime.npz")
+    finally:
+        yb.use_fit("3P1")
+        yb.use_fit("1P1")
+    assert yb.magic_angle("3P1", 759.3, m_F = 0) == paper
+
+
 def test_transition_tables():
     assert [len(yb.transitions(state)) for state in ("1S0", "3P1", "1P1")] == [5, 12, 23]
     lines = {line["state"]: line for line in yb.transitions("3P1")}

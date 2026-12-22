@@ -22,9 +22,9 @@ The functions above are in api.py, with their conventions. The modules behind th
 """
 from . import analysis, fitting, inputs, model, plotting, polarizability, sampling, states
 from .api import (alpha, components, delta_alpha, hyperfine_states, hz_to_uK, magic_angle, magic_wavelengths,
-                  magic_wavelengths_with_uncertainty, peak_intensity, sample, transitions, tuned_fit, with_uncertainty)
+                  magic_wavelengths_vs_angle, magic_wavelengths_with_uncertainty, peak_intensity, sample, transitions, tuned_fit, use_fit, with_uncertainty)
 
 __version__ = "0.1.0"
 __all__ = ["states", "polarizability", "inputs", "model", "fitting", "sampling", "analysis", "plotting",
-           "alpha", "delta_alpha", "components", "magic_wavelengths", "magic_wavelengths_with_uncertainty", "magic_angle",
-           "sample", "with_uncertainty", "transitions", "tuned_fit", "hyperfine_states", "peak_intensity", "hz_to_uK"]
+           "alpha", "delta_alpha", "components", "magic_wavelengths", "magic_wavelengths_with_uncertainty", "magic_wavelengths_vs_angle", "magic_angle",
+           "sample", "with_uncertainty", "transitions", "tuned_fit", "use_fit", "hyperfine_states", "peak_intensity", "hz_to_uK"]

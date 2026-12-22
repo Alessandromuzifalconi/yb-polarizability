@@ -18,3 +18,6 @@ dist/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Fits saved by the tuning examples
+examples/my_fit_*.npz

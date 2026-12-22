@@ -12,7 +12,8 @@ Conventions
     wavelength_nm   wavelength of the light in nm (a number or an array)
     isotope         174, 171 or 173
     F, m_F          hyperfine sublevel. F can be omitted when the state has a single one (174Yb, and 1S0 of every isotope)
-    theta           angle between the linear polarization and the quantization axis, in degrees (0: pi-polarized light)
+    theta           angle between the linear polarization and the quantization axis, in degrees (0: pi-polarized light).
+                    With a single wavelength, theta can be an array
     chi, theta_k    ellipticity angle in radians (pi/4: circular) and angle between the wave vector and the
                     quantization axis in degrees; they only enter the vector polarizability
     lifetimes       'tuned' (default): the lifetimes of the paper, tuned on the measurements;
@@ -40,12 +41,30 @@ _FITS = {}
 
 
 def tuned_fit(state):
-    """The fit of the paper for '3P1' or '1P1': tuned lifetimes, covariance and literature values (see fitting.load_fit)."""
+    """
+    The fit that defines the tuned lifetimes of '3P1' or '1P1': tuned lifetimes, covariance and literature values
+    (see fitting.load_fit). It is the fit of the paper, unless another one was chosen with use_fit.
+    """
     model._check_state(state)
     if state not in _FITS:
         with resources.as_file(resources.files(__package__).joinpath('data', f'tuned_{state}.npz')) as path:
             _FITS[state] = fitting.load_fit(path)
     return _FITS[state]
+
+
+def use_fit(state, filename = None):
+    """
+    Use the fit saved in `filename` with fitting.save_fit as the tuned lifetimes of `state` ('3P1' or '1P1'): every
+    function of this module then uses its lifetimes, and its covariance for the uncertainties, until Python is restarted.
+    filename = None: back to the fit of the paper.
+    """
+    model._check_state(state)
+    _FITS.pop(state, None)
+    if filename is not None:
+        fit = fitting.load_fit(filename)
+        if list(fit['all_lifetimes_names']) != list(inputs.ALL_LIFETIMES[state]):
+            raise ValueError(f'{filename} is not a fit of the lifetimes of the states coupled to {state}')
+        _FITS[state] = fit
 
 
 def hyperfine_states(state, isotope = 174):
@@ -144,8 +163,10 @@ def alpha(state, wavelength_nm, isotope = 174, F = None, m_F = 0, theta = 0, chi
     if state == '1S0':
         m_F = 0
     _check_m_F(F, m_F)
-    total = pollib.total_polarizability(values, F = F, m_F = m_F, chi = chi, theta_k = theta_k, theta = theta)
-    return _like(wavelength_nm, _convert(total, unit))
+    if np.ndim(wavelength_nm) == 0:
+        values = values[:, 0]
+    total = _convert(pollib.total_polarizability(values, F = F, m_F = m_F, chi = chi, theta_k = theta_k, theta = np.asarray(theta, dtype = float)), unit)
+    return float(total) if np.ndim(total) == 0 else total
 
 
 def delta_alpha(state, wavelength_nm, isotope = 174, F = None, m_F = 0, theta = 0, chi = 0, theta_k = 90,
@@ -224,6 +245,36 @@ def magic_wavelengths_with_uncertainty(state, wavelength_range_nm, isotope = 174
     samples = sample(delta_alpha, state, grid, n_samples = n_samples, seed = seed, relative = False, unit = 'au', **kwargs)
     intervals = [analysis.interval(analysis.crossing_samples(grid, samples, crossing, window_nm)) for crossing in nominal]
     return [tuple(float(value) for value in interval) for interval in intervals]
+
+
+def magic_wavelengths_vs_angle(state, angles, wavelength_range_nm, isotope = 174, F = None, m_F = 0,
+                               n_samples = 200, seed = None, step_nm = 0.1, window_nm = 25):
+    """
+    Magic wavelength of the sublevel |F, m_F> of '3P1' or '1P1' for linearly polarized light at each of the `angles`
+    (degrees), with its uncertainty: three arrays (median, minus, plus) in nm, as in magic_wavelengths_with_uncertainty.
+    NaN where the tuned model has no magic wavelength within wavelength_range_nm = (shortest, longest); if it has
+    several, the shortest one is taken, so the range should hold a single branch of magic conditions.
+
+    The model is evaluated once per set of lifetimes for all the angles, which is much faster than calling
+    magic_wavelengths_with_uncertainty at every angle.
+    """
+    model._check_state(state)
+    angles = np.atleast_1d(np.asarray(angles, dtype = float))
+    shortest, longest = wavelength_range_nm
+    grid = np.arange(shortest - window_nm, longest + window_nm + step_nm/2, step_nm)
+    F = _resolve_F(state, isotope, F)
+    _check_m_F(F, m_F)
+    ground = alpha('1S0', grid, isotope, unit = 'au')
+    nominal = components(state, grid, isotope, F)                                                  # (3, wavelengths)
+    samples = np.swapaxes(sample(components, state, grid, isotope = isotope, F = F, n_samples = n_samples, seed = seed), 0, 1)
+    median, minus, plus = (np.full(len(angles), np.nan) for _ in range(3))
+    for k, theta in enumerate(angles):
+        zeros = analysis.zero_crossings(grid, pollib.total_polarizability(nominal, F, m_F, theta = theta) - ground)
+        zeros = zeros[(zeros >= shortest) & (zeros <= longest)]
+        if zeros.size:
+            differences = pollib.total_polarizability(samples, F, m_F, theta = theta) - ground     # (samples, wavelengths)
+            median[k], minus[k], plus[k] = analysis.interval(analysis.crossing_samples(grid, differences, zeros[0], window_nm))
+    return median, minus, plus
 
 
 def transitions(state, isotope = 174, lifetimes = 'tuned'):

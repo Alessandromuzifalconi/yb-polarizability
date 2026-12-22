@@ -1,19 +1,19 @@
 # yb-polarizability
 
-Accurate knowledge of the AC polarizability of ground and excited electronic states lies at the heart of optical trapping, cooling and imaging of alkaline-earth-like atoms, where magic and state-dependent trapping conditions are routinely employed. For ytterbium, however, polarizability values for the excited states are scattered across the literature and available only at a few selected wavelengths.
+A Python package to compute the AC polarizability of the Â¹Sâ‚€, Â³Pâ‚ and Â¹Pâ‚ states of ytterbium (Â¹â·â´Yb, Â¹â·Â¹Yb, Â¹â·Â³Yb) at any wavelength and polarization angle, for any hyperfine sublevel. It returns light shifts, differential polarizabilities, magic wavelengths and magic polarization angles, each with an estimate of its uncertainty.
 
-Here, we provide a Python package to compute the polarizability of the ¹S₀, ³P₁ and ¹P₁ states of ¹⁷⁴Yb, ¹⁷¹Yb and ¹⁷³Yb at arbitrary wavelength and polarization angle, for any hyperfine sublevel. The package implements the experimentally informed sum-over-states model presented in
+The package implements the sum-over-states model of
 
-> A. Muzi Falconi, R. Panza, S. Sbernardori, P. Lunt, F. Barbuio, A. Vardè, R. Forti, M. Marinelli, M. Allemand and F. Scazza,
-> *Experimentally informed modeling of the ytterbium ³P₁ and ¹P₁ states polarizability*,
+> A. Muzi Falconi, R. Panza, S. Sbernardori, P. Lunt, F. Barbuio, A. VardÃ¨, R. Forti, M. Marinelli, M. Allemand and F. Scazza,
+> *Experimentally informed modeling of the ytterbium Â³Pâ‚ and Â¹Pâ‚ states polarizability*,
 
-in which the strengths of a few selected transitions are tuned to reproduce differential polarizabilities measured in ¹⁷⁴Yb. Building on this model, the package returns light shifts, differential polarizabilities, magic wavelengths and magic polarization angles in a single function call, together with an estimate of their uncertainty.
+where the strengths of a few transitions are tuned to reproduce differential polarizabilities measured in Â¹â·â´Yb. The tuning procedure is part of the package, so that it can be repeated when new measurements become available.
 
-![Polarizability of the 1S0, 3P1 and 1P1 states of 174Yb](examples/overview.png)
+![Polarizability of the 3P1 state of 174Yb: tuned model, literature lifetimes and measurements](examples/overview.png)
 
 ## Installation
 
-The package requires Python 3.10 or newer, together with `numpy`, `scipy` and `sympy`. From the root of the repository:
+Python 3.10 or newer is required, with `numpy`, `scipy` and `sympy`. From the root of the repository:
 
 ```
 pip install -e ".[notebooks,test]"
@@ -21,7 +21,7 @@ pip install -e ".[notebooks,test]"
 
 Alternatively, `conda env create -f environment.yml` creates an environment with the versions used for the paper.
 
-## Computing polarizabilities
+## Quick start
 
 ```python
 import yb_polarizability as yb
@@ -33,60 +33,79 @@ yb.magic_wavelengths('1P1', (700, 900), m_F = 0)              # [772.67] nm
 yb.magic_angle('3P1', 759.3, m_F = 0)                         # 40.1 deg
 ```
 
-Wavelengths are given in nm, as a number or as an array. The polarizability is returned as the light shift per unit intensity in Hz/(W/cm²), such that a negative value corresponds to an attractive potential; with `unit = 'au'` it is returned in atomic units. The angle `theta` between the linear polarization of the light and the quantization axis is expressed in degrees, with `theta = 0` (default) corresponding to π-polarized light. The differential polarizability is defined relative to the ground state, Δα = (α_e − α_g)/α_g, which is the quantity directly accessed by light-shift spectroscopy in an optical trap.
+Conventions:
+
+- Wavelengths are in nm, as a number or an array.
+- The polarizability is returned as the light shift per unit intensity in Hz/(W/cmÂ²), so that a negative value is an attractive potential. With `unit = 'au'` it is returned in atomic units.
+- `theta` is the angle in degrees between the linear polarization and the quantization axis; `theta = 0` (default) is Ï€-polarized light.
+- The differential polarizability is relative to the ground state, Î”Î± = (Î±_e âˆ’ Î±_g)/Î±_g, which is the quantity measured by light-shift spectroscopy in an optical trap.
 
 | Function | Returns |
 |---|---|
-| `alpha(state, wavelength_nm, isotope, F, m_F, theta)` | Polarizability of the sublevel \|F, m_F⟩ |
-| `delta_alpha(state, wavelength_nm, ...)` | Differential polarizability with respect to ¹S₀ |
-| `magic_wavelengths(state, (shortest, longest), ...)` | Magic wavelengths within a range, at fixed polarization angle |
-| `magic_angle(state, wavelength_nm, ...)` | Magic polarization angle at fixed wavelength |
+| `alpha(state, wavelength_nm, isotope, F, m_F, theta)` | Polarizability of the sublevel \|F, m_FâŸ© |
+| `delta_alpha(state, wavelength_nm, ...)` | Differential polarizability with respect to Â¹Sâ‚€ |
+| `magic_wavelengths(state, (shortest, longest), ...)` | Magic wavelengths within a range, at a fixed angle |
+| `magic_angle(state, wavelength_nm, ...)` | Magic polarization angle at a fixed wavelength |
+| `magic_wavelengths_vs_angle(state, angles, range, ...)` | Magic wavelength at each angle, with its uncertainty |
 | `components(state, wavelength_nm, isotope, F)` | Scalar, vector and tensor polarizability in atomic units |
 | `with_uncertainty(function, state, ...)` | Median and 68% interval of any of the functions above |
-| `magic_wavelengths_with_uncertainty(state, range, ...)` | Magic wavelengths with their 68% interval |
-| `transitions(state)` | Lines included in the sum over states, with lifetimes and branching ratios |
-| `peak_intensity(power_W, waist_um)`, `hz_to_uK(frequency)` | Peak intensity of a Gaussian beam, and conversion to µK |
+| `transitions(state)` | Lines of the model, with lifetimes and branching ratios |
+| `use_fit(state, filename)` | Use your own tuning of the lifetimes in all the functions |
+| `peak_intensity(power_W, waist_um)`, `hz_to_uK(frequency)` | Peak intensity of a Gaussian beam; conversion to ÂµK |
 
-The notebook [`examples/getting_started.ipynb`](examples/getting_started.ipynb) goes through all of these functions, including the calculation of trap depths and transition light shifts for a given beam.
+## Examples
+
+The notebooks in `examples/` are saved with their output and can be read directly on GitHub.
+
+| Notebook | Content |
+|---|---|
+| [`01_polarizability_curves`](examples/01_polarizability_curves.ipynb) | Polarizability against wavelength at a fixed angle, with tuned and literature lifetimes, uncertainty bands and measured points. Trap depths and light shifts. The transitions and lifetimes behind the model. |
+| [`02_angle_tuning`](examples/02_angle_tuning.ipynb) | Dependence on the polarization angle, magic angles, and magic wavelength against the angle, with uncertainties. |
+| [`03_lifetime_tuning_3P1`](examples/03_lifetime_tuning_3P1.ipynb) | Step-by-step tuning of the Â³Pâ‚ lifetimes: constraints, choice of the lifetimes, fit, and how to redo it with your own measurements. |
+| [`04_lifetime_tuning_1P1`](examples/04_lifetime_tuning_1P1.ipynb) | The same for the Â¹Pâ‚ state. |
 
 ## Uncertainties
 
-The predictions of the model inherit the uncertainty of the lifetimes on which it is built. To quantify it, we sample the lifetimes from a multivariate normal distribution, using the covariance matrix of the fit for the tuned lifetimes and the literature uncertainties for the others, and we evaluate the model for each set. The quoted value is the median, and the uncertainty is the interval containing 68% of the samples:
+The predictions carry the uncertainty of the lifetimes they are built on. To estimate it, the lifetimes are sampled from a multivariate normal distribution (covariance of the fit for the tuned lifetimes, literature uncertainties for the others) and the model is evaluated for each set. The quoted value is the median, and the uncertainty is the interval that holds 68% of the samples:
 
 ```python
 yb.with_uncertainty(yb.magic_angle, '3P1', 759.3, m_F = 0, n_samples = 500, seed = 1)
 # (39.9, 0.9, 1.0): median, minus, plus, in degrees
 ```
 
-This interval only accounts for the uncertainty of the lifetimes, and not for the approximations of the model itself. For comparison, the magic angle of the ¹⁷⁴Yb ¹S₀ → ³P₁ (m_J = 0) transition at 759.3 nm has been measured to be 38.5(9)°.
+For comparison, this angle has been measured to be 38.5(9)Â°. Note that the interval reflects the uncertainty of the lifetimes only, not the approximations of the model.
 
 ## Model and range of validity
 
-The polarizability of each state is computed as a sum over electric-dipole transitions: 5 for ¹S₀, 12 for ³P₁ and 23 for ¹P₁. The reduced matrix elements are obtained from the lifetimes of the upper states and from branching ratios evaluated in LS coupling. For ³P₁ and ¹P₁, three lifetimes each are tuned to reproduce differential polarizabilities measured in ¹⁷⁴Yb, namely six values between 473 nm and 759 nm for ³P₁, and four values at 532 nm and 759 nm for ¹P₁. The ¹S₀ polarizability relies on literature lifetimes only, yielding a static value of 134.9 a.u., consistent with the theoretical value of 141(6) a.u.
+The polarizability of each state is a sum over electric-dipole transitions: 5 for Â¹Sâ‚€, 12 for Â³Pâ‚ and 23 for Â¹Pâ‚. The line strengths are obtained from the lifetimes of the upper states and from branching ratios computed in LS coupling. For Â³Pâ‚ and Â¹Pâ‚, three lifetimes each are tuned on measurements in Â¹â·â´Yb: six values between 473 nm and 759 nm for Â³Pâ‚, four values at 532 nm and 759 nm for Â¹Pâ‚. The Â¹Sâ‚€ polarizability uses literature lifetimes only, and gives a static value of 134.9 a.u., consistent with the theoretical value of 141(6) a.u.
 
-The fermionic isotopes are described with the same tuned lifetimes as ¹⁷⁴Yb. The model is intended for the visible and near-infrared range, far from the resonances listed by `yb.transitions`; close to a resonance, the hyperfine structure of the upper states, which is included only for the ¹S₀ → ³P₁ line, becomes relevant. The ³P₀ and ³P₂ states are currently not included.
+A few points to keep in mind:
 
-By default all functions use the tuned lifetimes. Passing `lifetimes = 'literature'` selects the literature values instead, while a dictionary such as `lifetimes = {'6s7s 3S1': 15.9}` replaces individual lifetimes (in ns), which is a simple way to test the sensitivity of a prediction to a given transition. The lifetimes and the measurements are stored as tables in `src/yb_polarizability/data/`, so that new measurements can be added and the tuning repeated with `paper/notebooks/01_fit_3P1.ipynb` and `02_fit_1P1.ipynb`.
+- The fermionic isotopes are computed with the lifetimes tuned on Â¹â·â´Yb.
+- The model is meant for the visible and near-infrared range, away from the resonances listed by `yb.transitions`. Close to a resonance the hyperfine structure of the upper state matters, and it is included only for the Â¹Sâ‚€ â†’ Â³Pâ‚ line.
+- The Â³Pâ‚€ and Â³Pâ‚‚ states are not included.
+
+All functions use the tuned lifetimes by default. `lifetimes = 'literature'` selects the literature values, and a dictionary such as `lifetimes = {'6s7s 3S1': 15.9}` replaces individual lifetimes (in ns), which is a quick way to test how a prediction depends on a given line. The lifetimes and the measurements are stored with their references in `src/yb_polarizability/data/` (`lifetimes.csv`, `measurements.csv`).
 
 ## Repository contents
 
 | Folder | Contents |
 |---|---|
-| `src/yb_polarizability/` | The package. `api.py` contains the functions listed above; `states.py`, `polarizability.py`, `model.py`, `fitting.py`, `sampling.py` and `analysis.py` contain the model, the tuning procedure and the uncertainty estimate. |
-| `src/yb_polarizability/data/` | Lifetimes and measurements with their references (`lifetimes.csv`, `measurements.csv`), and the tuned lifetimes with their covariance (`tuned_3P1.npz`, `tuned_1P1.npz`). |
-| `examples/` | Introductory notebook. |
+| `src/yb_polarizability/` | The package. `api.py` holds the functions listed above; the other modules hold the model, the tuning procedure and the uncertainty estimate. |
+| `src/yb_polarizability/data/` | Lifetimes and measurements, and the tuned lifetimes with their covariance. |
+| `examples/` | The four notebooks above. |
 | `paper/` | Notebooks, fits, figures and numbers of the paper. |
 | `tests/` | Tests of the physics, of the inputs and of the fits. |
 
-## Reproducing the results of the paper
+## Reproducing the paper
 
-The notebooks in `paper/notebooks` reproduce the tuning of the lifetimes (`01_fit_3P1.ipynb`, `02_fit_1P1.ipynb`), Figs. 1(c), 2, 3, 4, 6, 7(a,b) and 8 (`fig*.ipynb`), and all the model values quoted in the text (`paper_numbers.ipynb`). They are run from their own folder, the two fits first, and write their output to `paper/data/fits`, `paper/figures` and `paper/results`. The lifetimes are sampled with a fixed seed, so that every run gives the same result.
+The notebooks in `paper/notebooks` reproduce the tuning of the lifetimes (`01_fit_3P1`, `02_fit_1P1`), Figs. 1(c), 2, 3, 4, 6, 7(a,b) and 8 (`fig*`), and the model values quoted in the text (`paper_numbers`). Run them from their own folder, the two fits first. The lifetimes are sampled with a fixed seed, so every run gives the same result.
 
 ## Tests
 
 ```
 pytest               # a few seconds
-pytest --notebooks   # also executes all the notebooks of the paper (ten minutes or more)
+pytest --notebooks   # also executes all the notebooks (20 minutes or more)
 ```
 
 ## Citation and license
