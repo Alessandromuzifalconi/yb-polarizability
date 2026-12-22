@@ -31,6 +31,16 @@ def test_notebooks_are_saved_without_outputs_and_absolute_paths(root):
 
 
 @pytest.mark.notebooks
+def test_example_notebook_runs(root):
+    """The introductory notebook is saved with its outputs, so that it can be read on GitHub: here it is only executed."""
+    nbformat = pytest.importorskip("nbformat")
+    nbclient = pytest.importorskip("nbclient")
+    notebook = nbformat.read(root / "examples" / "getting_started.ipynb", as_version = 4)
+    nbclient.NotebookClient(notebook, timeout = 600, kernel_name = "python3",
+                            resources = {"metadata": {"path": str(root / "examples")}}).execute()
+
+
+@pytest.mark.notebooks
 @pytest.mark.parametrize("name", NOTEBOOKS)
 def test_notebook_runs(name, root):
     nbformat = pytest.importorskip("nbformat")
