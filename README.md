@@ -118,3 +118,7 @@ pytest --notebooks   # also executes all the notebooks (20 minutes or more)
 ## Citation and license
 
 If you use this package, please cite the paper above; the citation metadata is in `CITATION.cff`. The code and the data are released under the MIT license (see `LICENSE`).
+
+## Note on AI
+
+AI tools (Anthropic Fable 5.2) have been used to check the code, generate readmes and tests as well as to reorganize it for public access. 
