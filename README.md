@@ -9,9 +9,13 @@ The package implements the sum-over-states model of
 
 where the strengths of a few transitions are tuned to reproduce differential polarizabilities measured in ¹⁷⁴Yb. The tuning procedure is part of the package, so that it can be repeated when new measurements become available.
 
-![Polarizability of the 3P1 and 1P1 states of 174Yb: tuned model, literature lifetimes and measurements](examples/overview.png)
+![Polarizability of the 3P1 and 1P1 states of 174Yb: tuned model, literature lifetimes and measurements](examples/overview_174Yb.png)
 
 The figure shows the ³P₁ (left) and ¹P₁ (right) states of ¹⁷⁴Yb for π-polarized light: tuned lifetimes (solid lines, with the 68% interval), literature lifetimes (dotted lines) and measurements. For ³P₁ the change between literature and tuned lifetimes is small, a few percent on the polarizability away from the resonances. For ¹P₁, where several lifetimes are poorly known, the tuning changes the curves substantially: the magic wavelength of the m_J = 0 sublevel moves from 743 nm to 773 nm.
+
+![Polarizability of the 3P1 and 1P1 states of 171Yb, F = 3/2: tuned model, literature lifetimes and measurements](examples/overview_171Yb.png)
+
+The same quantities for the F = 3/2 hyperfine states of ¹⁷¹Yb. The lifetimes are tuned on ¹⁷⁴Yb only, so that the ¹⁷¹Yb measurements shown here are not used in the tuning. Both figures are produced by the first example notebook.
 
 ## Installation
 
