@@ -44,7 +44,7 @@ def test_magic_angle_solves_the_polarizability_equation():
 
 def test_predictions_of_the_tuned_model(root):
     """Magic conditions of 3P1 with the tuned lifetimes, next to the measured ones."""
-    fit = fitting.load_fit(root / "data" / "fits" / "fit_3P1.npz")
+    fit = fitting.load_fit(root / "paper" / "data" / "fits" / "fit_3P1.npz")
     tuned = (fit["lifetimes_fin"], fit["tuned_names"])
     x_nm = np.arange(470, 900, 0.1)
     ground = model.compute_gs_polarizability(x_nm*1e-9)

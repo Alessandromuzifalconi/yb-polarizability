@@ -20,7 +20,7 @@ test = ["pytest"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-yb_polarizability = ["data/*.csv"]
+yb_polarizability = ["data/*.csv", "data/*.npz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
