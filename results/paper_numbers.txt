@@ -1,0 +1,236 @@
+LIFETIME TUNING  (Sec. II A, III A, III B)
+
+3P1: tuned lifetimes
+   6s7s 3S1   literature 15.90 +- 1.90 ns  ->  16.84 +- 0.42 ns   (+0.5 literature sigma)
+   6p2 3P0    literature  4.15 +- 0.23 ns  ->   4.93 +- 0.33 ns   (+3.4 literature sigma)
+   6p2 3P2    literature  3.39 +- 0.29 ns  ->   2.71 +- 0.31 ns   (-2.4 literature sigma)
+   |model - measurement| in units of the measurement uncertainty, over the 6 constraints:
+      literature lifetimes: 1.29 to 38.6      tuned lifetimes: 0.002 to 1.52
+   chi2 = 3.13 with 3 degree(s) of freedom
+
+1P1: tuned lifetimes
+   6s11s 1S0  literature 15.60 +- 2.30 ns  ->   7.51 +- 3.60 ns   (-3.5 literature sigma)
+   6s6d 1D2   literature 35.20 +- 1.00 ns  ->  26.96 +- 1.31 ns   (-8.2 literature sigma)
+   6s9d 1D2   literature 16.10 +- 0.70 ns  ->  11.16 +- 0.83 ns   (-7.1 literature sigma)
+   |model - measurement| in units of the measurement uncertainty, over the 4 constraints:
+      literature lifetimes: 0.59 to 8.4      tuned lifetimes: 0.005 to 0.15
+   chi2 = 0.03 with 1 degree(s) of freedom
+
+GROUND STATE 1S0, literature lifetimes  (Sec. II A, Appendix D)
+   static polarizability: 134.9 a.u. = -6.32 Hz/(W/cm^2)
+   polarizability at  532.00 nm: -11.91 Hz/(W/cm^2) =  254.2 a.u.   (our tweezers)
+   polarizability at  576.61 nm: -12.79 Hz/(W/cm^2) =  272.9 a.u.   (measured by Hoehn et al.: -15(3))
+   polarizability at  759.36 nm:  -8.57 Hz/(W/cm^2) =  182.8 a.u.   (clock-magic wavelength)
+   polarizability at  551.50 nm:  -5.01 Hz/(W/cm^2) =  107.0 a.u.   (clock-magic wavelength)
+   tune-out wavelength (zero of the polarizability): 553.25 nm
+
+MODEL AGAINST THE MEASUREMENTS  (Figs. 1-4; * = used as constraint in the fit)
+   model:     median and 68% interval over the sets of lifetimes
+   d_meas:    (model with the tuned lifetimes - measured)/measurement uncertainty
+   d_comb:    (median of the model - measured)/(measurement and model uncertainties in quadrature)
+   in band:   the measured value is inside the 68% interval of the model
+     isotope, state, F, m    lambda  theta            measured                      model  d_meas  d_comb  in band
+   * 174 3P1 1    ratio       472.90    0.0   +2.6300 +- 0.3500   +2.6005 +0.6126 -0.4073   -0.00   -0.04  yes
+   * 174 3P1 1    ratio       487.90    0.0   -0.3480 +- 0.0460   -0.3724 +0.1145 -0.1461   -0.03   -0.20  yes
+   * 174 3P1 1    ratio       494.50    0.0   -0.0670 +- 0.0340   -0.1112 +0.0652 -0.0768   -0.89   -0.60  yes
+   * 174 3P1 1    ratio       532.00    0.0   +0.0270 +- 0.0150   -0.0025 +0.0256 -0.0297   -1.52   -1.00  no
+   * 174 3P1 1    ratio       532.00    0.0   +0.0040 +- 0.0010   -0.0025 +0.0256 -0.0297   +0.15   -0.25  yes
+   * 174 3P1 1    ratio       759.30    0.0   -0.7101 +- 0.0300   -0.7010 +0.0483 -0.0545   +0.03   +0.15  yes
+     174 3P1 1    0           532.00    0.0   -0.0029 +- 0.0007   +0.0016 +0.0188 -0.0168   +0.31   +0.27  yes
+     174 3P1 1    1           532.00    0.0   -0.7145 +- 0.1643   -0.6469 +0.0344 -0.0302   +0.40   +0.40  no
+     174 3P1 1    0           759.30    0.0   -0.5292 +- 0.0920   -0.5449 +0.0194 -0.0213   -0.21   -0.17  yes
+     174 3P1 1    1           759.30    0.0   +0.7452 +- 0.1264   +0.7771 +0.0394 -0.0384   +0.23   +0.24  yes
+     174 3P1 1    0           532.00   90.0   -0.6760 +- 0.1368   -0.6469 +0.0344 -0.0302   +0.19   +0.21  yes
+     174 3P1 1    1           532.00   90.0   -0.2808 +- 0.0599   -0.3230 +0.0230 -0.0195   -0.76   -0.66  no
+     174 3P1 1    0           759.30   90.0   +0.8100 +- 0.1744   +0.7771 +0.0394 -0.0384   -0.21   -0.18  yes
+     174 3P1 1    1           759.30   90.0   +0.1728 +- 0.0363   +0.1163 +0.0249 -0.0256   -1.66   -1.28  no
+     174 3P1 1    0           759.30   38.5   +0.0000 +- 0.0000   -0.0325 +0.0226 -0.0233           -1.44  no
+     171 3P1 1.5  0.5         486.78    0.0   +0.0001 +- 0.0006   -0.0077 +0.0257 -0.0241  -20.29   -0.30  yes
+     171 3P1 1.5  1.5         486.78    0.0   -0.3000 +- 0.0000   -0.2451 +0.0343 -0.0296           +1.86  no
+     171 3P1 1.5  1.5         783.80    0.0   +0.5600 +- 0.0000   +0.4663 +0.0353 -0.0352           -2.66  no
+     171 3P1 1.5  0.5         532.00    0.0   -0.2392 +- 0.0571   -0.2145 +0.0199 -0.0175   +0.37   +0.41  no
+     171 3P1 1.5  1.5         532.00    0.0   -0.6989 +- 0.1398   -0.6469 +0.0344 -0.0302   +0.35   +0.36  no
+     171 3P1 1.5  0.5         759.30    0.0   -0.0392 +- 0.0066   -0.1041 +0.0212 -0.0224  -10.37   -2.92  no
+     171 3P1 1.5  1.5         759.30    0.0   +0.7344 +- 0.1645   +0.7771 +0.0394 -0.0384   +0.24   +0.25  no
+     171 3P1 1.5  0.5         532.00   90.0   -0.5616 +- 0.1238   -0.5392 +0.0303 -0.0258   +0.16   +0.18  yes
+     171 3P1 1.5  1.5         532.00   90.0   -0.2808 +- 0.0599   -0.3230 +0.0230 -0.0195   -0.76   -0.66  no
+     171 3P1 1.5  0.5         759.30   90.0   +0.5832 +- 0.1180   +0.5568 +0.0341 -0.0337   -0.25   -0.21  yes
+     171 3P1 1.5  1.5         759.30   90.0   +0.1728 +- 0.0363   +0.1163 +0.0249 -0.0256   -1.66   -1.28  no
+     171 3P1 1.5  1.5         483.00   90.0   +0.0000 +- 0.0000   -0.0054 +0.0286 -0.0262           -0.19  yes
+     171 3P1 1.5  1.5         783.80   90.0   +0.0000 +- 0.0000   -0.0548 +0.0244 -0.0250           -2.25  no
+     171 3P1 1.5  0.5         759.30   17.0   +0.0000 +- 0.0000   -0.0476 +0.0224 -0.0231           -2.13  no
+   * 174 1P1 1    1           532.00    0.0   -0.0114 +- 0.0087   -0.0077 +0.0370 -0.0340   +0.01   +0.11  yes
+   * 174 1P1 1    0           532.00    0.0   -0.6136 +- 0.1427   -0.6091 +0.2293 -0.1109   -0.06   +0.03  yes
+   * 174 1P1 1    1           759.30    0.0   +0.8532 +- 0.1681   +0.8326 +0.0811 -0.0739   -0.15   -0.11  yes
+   * 174 1P1 1    0           759.30    0.0   +0.2592 +- 0.0695   +0.3077 +0.1154 -0.0841   +0.05   +0.44  yes
+     171 1P1 1.5  0.5         532.00    0.0   -0.2288 +- 0.0566   -0.4049 +0.1527 -0.0829   -3.36   -1.08  no
+     171 1P1 1.5  1.5         532.00    0.0   -0.0114 +- 0.0087   -0.0077 +0.0370 -0.0340   +0.01   +0.11  yes
+     171 1P1 1.5  0.5         759.30    0.0   +0.4258 +- 0.2654   +0.4876 +0.0930 -0.0728   +0.10   +0.22  yes
+     171 1P1 1.5  1.5         759.30    0.0   +0.9793 +- 0.2375   +0.8326 +0.0811 -0.0739   -0.63   -0.58  no
+     171 1P1 1.5  0.5         532.00   45.0   -0.1600 +- 0.0300   -0.2542 +0.1017 -0.0599   -3.53   -0.89  yes
+   constraints: 9 of 10 inside the 68% interval of the model; |d_comb| < 1 for 10, < 2 for 10, largest 1.0
+   other measurements: 12 of 28 inside the 68% interval of the model; |d_comb| < 1 for 19, < 2 for 24, largest 2.9
+
+MAGIC WAVELENGTHS in nm, 465-900 nm: zeros of the differential polarizability  (Sec. III A, III B, III C)
+   median and 68% interval of the position over the sets of lifetimes; in parentheses: with the tuned lifetimes
+   (zeros between 540 and 560 nm, next to the 1S0 - 3P1 resonance, are not listed)
+
+   pi-polarized light, theta = 0
+   174Yb 3P1 |J=1, mJ=0>           501.1 +5.0 -3.9   (500.3)   only 96.8% of the sets of lifetimes have it
+                                   531.9 +2.0 -3.0   (532.4)   only 97.2% of the sets of lifetimes have it
+   174Yb 3P1 |J=1, mJ=+-1>         476.7 +1.1 -1.0   (476.6)
+                                   851.4 +6.7 -6.3   (850.9)
+   171Yb 3P1 |F=3/2, mF=+-1/2>     486.2 +1.9 -1.7   (485.9)
+                                   744.9 +2.7 -2.6   (744.5)
+   171Yb 3P1 |F=3/2, mF=+-3/2>     476.7 +1.1 -1.0   (476.6)
+                                   851.4 +6.7 -6.3   (850.9)
+   171Yb 3P1 |F=1/2, mF=+-1/2> (any angle) 480.2 +1.3 -1.2   (480.0)
+                                   802.5 +4.9 -4.7   (801.9)
+   174Yb 1P1 |J=1, mJ=0>           469.7 +0.5 -0.3   (469.7)   only 99.5% of the sets of lifetimes have it
+                                   527.1 +1.2 -0.6   (527.1)   only 97.8% of the sets of lifetimes have it
+                                   601.5 +1.3 -0.9   (601.4)   only 99.8% of the sets of lifetimes have it
+                                   774.9 +5.9 -4.3   (772.7)   only 98.4% of the sets of lifetimes have it
+   174Yb 1P1 |J=1, mJ=+-1>         469.8 +0.2 -0.2   (469.8)
+                                   531.9 +0.7 -0.6   (531.8)
+   171Yb 1P1 |F=3/2, mF=+-1/2>     469.7 +0.4 -0.2   (469.7)   only 99.6% of the sets of lifetimes have it
+                                   528.1 +1.1 -0.6   (528.0)   only 97.8% of the sets of lifetimes have it
+                                   599.5 +1.0 -0.7   (599.4)
+                                   792.1 +6.3 -4.9   (789.6)   only 98.7% of the sets of lifetimes have it
+   171Yb 1P1 |F=3/2, mF=+-3/2>     469.8 +0.2 -0.2   (469.8)
+                                   531.9 +0.7 -0.6   (531.8)
+   171Yb 1P1 |F=1/2, mF=+-1/2> (any angle) 469.8 +0.3 -0.2   (469.7)   only 99.9% of the sets of lifetimes have it
+                                   529.5 +0.9 -0.6   (529.3)   only 99.3% of the sets of lifetimes have it
+                                   596.8 +0.6 -0.4   (596.7)
+                                   827.1 +7.6 -6.5   (824.3)   only 99.2% of the sets of lifetimes have it
+
+   sigma-polarized light, theta = 90 deg
+   174Yb 3P1 |J=1, mJ=0>           476.7 +1.1 -1.0   (476.6)
+                                   851.4 +6.7 -6.3   (850.9)
+   174Yb 3P1 |J=1, mJ=+-1>         482.7 +1.6 -1.4   (482.5)
+                                   774.8 +3.9 -3.8   (774.3)
+   171Yb 3P1 |F=3/2, mF=+-1/2>     478.2 +1.2 -1.0   (478.1)
+                                   828.0 +5.8 -5.6   (827.5)
+   171Yb 3P1 |F=3/2, mF=+-3/2>     482.7 +1.6 -1.4   (482.5)
+                                   774.8 +3.9 -3.8   (774.3)
+   174Yb 1P1 |J=1, mJ=0>           469.8 +0.2 -0.2   (469.8)
+                                   531.9 +0.7 -0.6   (531.8)
+   174Yb 1P1 |J=1, mJ=+-1>         469.8 +0.4 -0.2   (469.7)   only 99.8% of the sets of lifetimes have it
+                                   528.7 +1.0 -0.6   (528.6)   only 97.8% of the sets of lifetimes have it
+                                   598.3 +0.8 -0.6   (598.2)
+                                   805.9 +6.8 -5.5   (803.2)   only 98.9% of the sets of lifetimes have it
+   171Yb 1P1 |F=3/2, mF=+-1/2>     469.8 +0.3 -0.2   (469.8)   only 99.9% of the sets of lifetimes have it
+                                   530.5 +0.8 -0.6   (530.4)   only 98.7% of the sets of lifetimes have it
+                                   595.0 +0.3 -0.2   (595.0)
+                                   866.7 +10.1 -8.7   (863.9)   only 99.5% of the sets of lifetimes have it
+   171Yb 1P1 |F=3/2, mF=+-3/2>     469.8 +0.4 -0.2   (469.7)   only 99.8% of the sets of lifetimes have it
+                                   528.7 +1.0 -0.6   (528.6)   only 97.8% of the sets of lifetimes have it
+                                   598.3 +0.8 -0.6   (598.2)
+                                   805.9 +6.8 -5.5   (803.2)   only 98.9% of the sets of lifetimes have it
+
+   theta = 54.7 deg: no tensor shift, all the sublevels of a hyperfine state have the same polarizability
+   174Yb 3P1                       480.2 +1.3 -1.2   (480.0)
+                                   802.5 +4.9 -4.7   (801.9)
+                                   171Yb F=1/2 and F=3/2: the same
+   174Yb 1P1                       469.8 +0.3 -0.2   (469.7)   only 99.9% of the sets of lifetimes have it
+                                   529.5 +0.9 -0.6   (529.3)   only 99.3% of the sets of lifetimes have it
+                                   596.8 +0.6 -0.4   (596.7)
+                                   827.1 +7.6 -6.5   (824.3)   only 99.2% of the sets of lifetimes have it
+                                   171Yb F=1/2 and F=3/2: the same
+
+ANGLE TUNING  (Sec. III C)
+   magic angle theta (deg) between the linear polarization and the quantization axis at fixed wavelength:
+   median and 68% interval over the sets of lifetimes; in parentheses: with the tuned lifetimes
+
+   759.3 nm
+   174Yb 3P1 |J=1, mJ=0>           39.9 +1.1 -1.0   (40.1)
+   174Yb 3P1 |J=1, mJ=+-1>         no magic angle
+   171Yb 3P1 |F=3/2, mF=+-1/2>     23.4 +2.8 -2.8   (23.8)
+   171Yb 3P1 |F=3/2, mF=+-3/2>     no magic angle
+   174Yb 1P1 |J=1, mJ=0>           no magic angle
+   174Yb 1P1 |J=1, mJ=+-1>         no magic angle
+   171Yb 1P1 |F=3/2, mF=+-1/2>     no magic angle
+   171Yb 1P1 |F=3/2, mF=+-3/2>     no magic angle
+
+   783.8 nm
+   174Yb 3P1 |J=1, mJ=0>           48.0 +1.4 -1.4   (48.2)
+   174Yb 3P1 |J=1, mJ=+-1>         71.0 +4.9 -4.3   (70.4)   it exists for 99% of the sets of lifetimes
+   171Yb 3P1 |F=3/2, mF=+-1/2>     41.5 +2.9 -2.8   (41.9)
+   171Yb 3P1 |F=3/2, mF=+-3/2>     71.0 +4.9 -4.3   (70.4)   it exists for 99% of the sets of lifetimes
+   174Yb 1P1 |J=1, mJ=0>           27.1 +5.1 -7.2   (29.3)   it exists for 89% of the sets of lifetimes
+   174Yb 1P1 |J=1, mJ=+-1>         no magic angle
+   171Yb 1P1 |F=3/2, mF=+-1/2>     no magic angle   (it exists for 4% of the sets of lifetimes)
+   171Yb 1P1 |F=3/2, mF=+-3/2>     no magic angle
+
+   802.0 nm
+   174Yb 3P1 |J=1, mJ=0>           54.5 +1.9 -1.8   (54.8)
+   174Yb 3P1 |J=1, mJ=+-1>         55.1 +3.7 -3.7   (54.7)
+   171Yb 3P1 |F=3/2, mF=+-1/2>     54.3 +3.8 -3.5   (54.8)
+   171Yb 3P1 |F=3/2, mF=+-3/2>     55.1 +3.7 -3.7   (54.7)
+   174Yb 1P1 |J=1, mJ=0>           42.8 +3.2 -4.1   (44.3)   it exists for 96% of the sets of lifetimes
+   174Yb 1P1 |J=1, mJ=+-1>         no magic angle   (it exists for 24% of the sets of lifetimes)
+   171Yb 1P1 |F=3/2, mF=+-1/2>     30.9 +6.6 -8.5   (33.7)   it exists for 90% of the sets of lifetimes
+   171Yb 1P1 |F=3/2, mF=+-3/2>     no magic angle   (it exists for 24% of the sets of lifetimes)
+
+   wavelength ranges (nm) within 700-900 nm where a magic angle exists, model with the tuned lifetimes
+   174Yb 3P1 |J=1, mJ=0>           700.0-850.8
+   174Yb 3P1 |J=1, mJ=+-1>         774.3-850.8
+   171Yb 3P1 |F=3/2, mF=+-1/2>     744.5-827.4
+   171Yb 3P1 |F=3/2, mF=+-3/2>     774.3-850.8
+   174Yb 1P1 |J=1, mJ=0>           772.7-899.9
+   174Yb 1P1 |J=1, mJ=+-1>         803.3-899.9
+   171Yb 1P1 |F=3/2, mF=+-1/2>     789.7-863.8
+   171Yb 1P1 |F=3/2, mF=+-3/2>     803.3-899.9
+   every sublevel of 3P1         of 174Yb        : 774.3-850.8
+   every sublevel of 1P1         of 174Yb        : 803.3-899.9
+   every sublevel of 3P1 and 1P1 of 174Yb        : 803.3-850.8
+   every sublevel of 3P1         of 171Yb (F=3/2): 774.3-827.4
+   every sublevel of 1P1         of 171Yb (F=3/2): 803.3-863.8
+   every sublevel of 3P1 and 1P1 of 171Yb (F=3/2): 803.3-827.4
+
+   wavelength range (nm) around 800 nm where the stretched 1P1 sublevels are more confined than the ground state, pi-polarized light
+   174Yb 1P1 |J=1, mJ=+-1>         667.0-960.0 (end of the computed range)
+   171Yb 1P1 |F=3/2, mF=+-3/2>     667.0-960.0 (end of the computed range)
+
+TABLE III: transitions of the sum over states (also in results/table_III_transitions.csv)
+   beta: branching ratio of the decay of the upper state to the lower one;  Gamma = beta/tau
+   lower  upper        lambda (nm)  tau (ns)   unc.    beta  Gamma (1e6/s)
+   1S0    1P1               398.91     5.464          1.000         183.03
+   1S0    3P1               555.80   866.100          1.000           1.15
+   1S0    core state        346.54    14.400          1.000          69.44
+   1S0    6s7p 1P1          246.52     8.900    0.3   0.996         111.96
+   1S0    6s8p 1P1          227.18    39.100    3.5   0.989          25.29
+   3P1    1S0              -555.80   866.100          1.000           1.15
+   3P1    6s5d 3D1         1539.15   329.300    7.1   0.352           1.07
+   3P1    6s5d 3D2         1479.30   460.000   30.0   0.879           1.91
+   3P1    6s7s 3S1          680.15    15.900    1.9   0.395          24.85
+   3P1    6s6d 3D1          458.36    22.700    0.7   0.397          17.49
+   3P1    6s6d 3D2          457.75    24.200    1.2   0.793          32.78
+   3P1    6s8s 3S1          423.32    34.300    4.2   0.371          10.83
+   3P1    6s7d 3D1          379.95    38.400    1.7   0.400          10.43
+   3P1    6s7d 3D2          379.92    66.500    3.6   0.786          11.82
+   3P1    6p2 3P0           409.08     4.150   0.23   1.000         240.96
+   3P1    6p2 3P1           387.39     3.340   0.29   0.263          78.78
+   3P1    6p2 3P2           373.57     3.390   0.29   0.289          85.30
+   1P1    1S0              -398.91     5.464          1.000         183.03
+   1P1    6s7s 1S0         1077.30    45.800    1.0   0.828          18.09
+   1P1    6s8s 1S0          592.71    37.900    4.2   0.682          17.99
+   1P1    6s10s 1S0         458.19   377.000   51.0   0.629           1.67
+   1P1    6s11s 1S0         439.75    15.600    2.3   0.619          39.67
+   1P1    6s12s 1S0         422.74    33.600    5.0   0.609          18.13
+   1P1    6s13s 1S0         417.05    53.100    7.9   0.606          11.41
+   1P1    6s14s 1S0         412.64   115.000   17.0   0.603           5.25
+   1P1    6s15s 1S0         409.32   190.900    7.5   0.601           3.15
+   1P1    6s16s 1S0         406.80   243.800    9.0   0.600           2.46
+   1P1    6s17s 1S0         404.86   377.000   20.0   0.598           1.59
+   1P1    6p2 1S0           429.62    25.300    3.8   0.613          24.24
+   1P1    6p2 1D2           447.37    21.800    0.9   0.623          28.58
+   1P1    6s6d 1D2          666.97    35.200    1.0   0.706          20.04
+   1P1    6s7d 1D2          518.42    49.800    2.0   0.655          13.15
+   1P1    6s8d 1D2          468.66   466.000   70.0   0.634           1.36
+   1P1    6s9d 1D2          439.49    16.100    0.7   0.619          38.43
+   1P1    6s10d 1D2         428.54    57.400    4.1   0.613          10.67
+   1P1    6s11d 1D2         419.91    49.400    7.4   0.608          12.30
+   1P1    6s12d 1D2         414.80   153.000   23.0   0.605           3.95
+   1P1    6s13d 1D2         410.84   260.600    9.0   0.602           2.31
+   1P1    6s14d 1D2         407.91   363.000   12.0   0.600           1.65
+   1P1    6s15d 1D2         405.70   533.000   27.0   0.599           1.12

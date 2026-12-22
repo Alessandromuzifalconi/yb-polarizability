@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or its data tables, please cite the article below."
+title: "yb-polarizability: experimentally informed sum-over-states model of the ytterbium polarizability"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: "Muzi Falconi"
+    given-names: "Alessandro"
+preferred-citation:
+  type: article
+  title: "Experimentally informed modeling of the ytterbium 3P1 and 1P1 states polarizability"
+  authors:
+    - family-names: "Muzi Falconi"
+      given-names: "A."
+    - family-names: "Panza"
+      given-names: "R."
+    - family-names: "Sbernardori"
+      given-names: "S."
+    - family-names: "Lunt"
+      given-names: "P."
+    - family-names: "Barbuio"
+      given-names: "F."
+    - family-names: "Vardè"
+      given-names: "A."
+    - family-names: "Forti"
+      given-names: "R."
+    - family-names: "Marinelli"
+      given-names: "M."
+    - family-names: "Allemand"
+      given-names: "M."
+    - family-names: "Scazza"
+      given-names: "F."
+  year: 2026
+  status: preprint

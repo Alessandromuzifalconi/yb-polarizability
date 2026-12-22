@@ -1,0 +1,20 @@
+# conda env create -f environment.yml
+# Versions the results of the paper were produced with (Python 3.13.9, numpy 2.3.5, scipy 1.16.3, sympy 1.14.0,
+# matplotlib 3.10.6, pandas 2.3.3). Newer versions are expected to work.
+name: yb-polarizability
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy=2.3
+  - scipy=1.16
+  - sympy=1.14
+  - matplotlib=3.10
+  - pandas=2.3
+  - jupyter
+  - nbclient
+  - nbformat
+  - pytest
+  - pip
+  - pip:
+      - -e .
